@@ -140,7 +140,7 @@ Legend: `[ ]` to do · `[~]` built, final check pending · `[x]` done and tested
 | [x] | One repository with `frontend/` and `backend/` | repo root (+ `export-service/`, `docs/`) |
 | [~] | README: title, group members and roll numbers, problem, setup/run steps, ≥ 3 screenshots with final metrics | `README.md` (name and roll number to fill in) |
 | [x] | No secrets in Git; `.env.example` provided | `git status` checked before the first commit |
-| [~] | Instructor can run the project by following the README | fresh-clone test before submission |
+| [x] | Instructor can run the project by following the README | fresh-clone test: tests, lint and build pass from a clean clone; an empty database seeds the committed metrics |
 
 ## D5 — Rules and academic integrity
 | | Requirement | Where |
