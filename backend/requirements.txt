@@ -1,0 +1,42 @@
+# MarsVision AI — backend Python packages
+# Install (Windows, CPU only):
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install --upgrade pip
+#   .venv\Scripts\python -m pip install -r requirements.txt
+# The first line below makes pip fetch the small CPU-only build of PyTorch (no NVIDIA GPU needed).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# --- web API ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9      # file uploads and OAuth2 login forms
+pydantic>=2.7
+pydantic-settings>=2.3       # reads settings from the .env file
+email-validator>=2.1         # EmailStr validation
+# FastAPI 0.165 calls opentelemetry's get_logger() with the pre-1.46 signature; 1.46 changed
+# it and every request then fails. Keep the 1.45 line until FastAPI catches up.
+opentelemetry-api>=1.44,<1.46
+
+# --- database ---
+pymongo>=4.10                # official MongoDB driver (includes the async client)
+
+# --- security ---
+pwdlib[argon2]>=0.2          # Argon2 password hashing (salted, modern)
+PyJWT>=2.8                   # signed JSON Web Tokens
+
+# --- AI pipeline ---
+torch>=2.3
+torchvision
+segmentation-models-pytorch>=0.4
+timm
+numpy
+pandas
+pillow
+scikit-learn                 # StandardScaler + cross-checking our own metric code in tests
+joblib                       # saves the fitted scaler
+kaggle>=1.7                  # data gathering (stage 1)
+six                          # needed by kaggle but not declared by it
+
+# --- tests ---
+pytest>=8
+httpx>=0.27                  # FastAPI TestClient

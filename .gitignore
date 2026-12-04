@@ -1,0 +1,30 @@
+# ---- secrets: never commit ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# ---- data and runtime files (re-created by the pipeline) ----
+backend/data/raw/
+backend/data/processed/
+backend/storage/
+backend/logs/
+backend/artifacts/finetuned/
+
+# ---- editors / OS ----
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

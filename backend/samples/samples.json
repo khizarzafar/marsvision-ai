@@ -1,0 +1,164 @@
+{
+  "credit": "AI4Mars dataset, NASA Jet Propulsion Laboratory, CC BY 4.0 (Kaggle mirror darshannnnnn/ai4mars-raw). Photos resized; labels = expert min3 set.",
+  "samples": [
+    {
+      "id": "s01",
+      "title": "Sol 347 \u00b7 soil",
+      "description": "Curiosity NavCam, about sol 347. Expert labels: soil 99% (of the 69% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 347,
+      "tags": [
+        "soil",
+        "big rock"
+      ],
+      "has_ground_truth": true,
+      "image": "s01.jpg",
+      "ground_truth": "s01_gt.png",
+      "source_stem": "NLB_428304609EDR_F0100508NCAM05114M1"
+    },
+    {
+      "id": "s02",
+      "title": "Sol 634 \u00b7 soil",
+      "description": "Curiosity NavCam, about sol 634. Expert labels: soil 96%, sand 3% (of the 77% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 634,
+      "tags": [
+        "soil",
+        "big rock"
+      ],
+      "has_ground_truth": true,
+      "image": "s02.jpg",
+      "ground_truth": "s02_gt.png",
+      "source_stem": "NLB_453776957EDR_F0320204NCAM00498M1"
+    },
+    {
+      "id": "s03",
+      "title": "Sol 1794 \u00b7 sand",
+      "description": "Curiosity NavCam, about sol 1794. Expert labels: sand 83%, big rock 13%, bedrock 4% (of the 46% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 1794,
+      "tags": [
+        "sand",
+        "big rock"
+      ],
+      "has_ground_truth": true,
+      "image": "s03.jpg",
+      "ground_truth": "s03_gt.png",
+      "source_stem": "NLB_556756308EDR_F0651642NCAM00285M1"
+    },
+    {
+      "id": "s04",
+      "title": "Sol 672 \u00b7 sand",
+      "description": "Curiosity NavCam, about sol 672. Expert labels: sand 100% (of the 34% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 672,
+      "tags": [
+        "sand"
+      ],
+      "has_ground_truth": true,
+      "image": "s04.jpg",
+      "ground_truth": "s04_gt.png",
+      "source_stem": "NLB_457152468EDR_F0380000NCAM00346M1"
+    },
+    {
+      "id": "s05",
+      "title": "Sol 747 \u00b7 sand",
+      "description": "Curiosity NavCam, about sol 747. Expert labels: sand 100% (of the 26% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 747,
+      "tags": [
+        "sand"
+      ],
+      "has_ground_truth": true,
+      "image": "s05.jpg",
+      "ground_truth": "s05_gt.png",
+      "source_stem": "NLB_463803954EDR_F0411768NCAM00382M1"
+    },
+    {
+      "id": "s06",
+      "title": "Sol 1183 \u00b7 sand",
+      "description": "Curiosity NavCam, about sol 1183. Expert labels: sand 100% (of the 54% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 1183,
+      "tags": [
+        "sand"
+      ],
+      "has_ground_truth": true,
+      "image": "s06.jpg",
+      "ground_truth": "s06_gt.png",
+      "source_stem": "NLB_502512171EDR_F0511298NCAM00320M1"
+    },
+    {
+      "id": "s07",
+      "title": "Sol 130 \u00b7 bedrock",
+      "description": "Curiosity NavCam, about sol 130. Expert labels: bedrock 100% (of the 34% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 130,
+      "tags": [
+        "bedrock"
+      ],
+      "has_ground_truth": true,
+      "image": "s07.jpg",
+      "ground_truth": "s07_gt.png",
+      "source_stem": "NLA_409037112EDR_F0051662NCAM05703M1"
+    },
+    {
+      "id": "s08",
+      "title": "Sol 438 \u00b7 bedrock",
+      "description": "Curiosity NavCam, about sol 438. Expert labels: bedrock 100% (of the 22% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 438,
+      "tags": [
+        "bedrock"
+      ],
+      "has_ground_truth": true,
+      "image": "s08.jpg",
+      "ground_truth": "s08_gt.png",
+      "source_stem": "NLB_436383928EDR_F0211362NCAM00354M1"
+    },
+    {
+      "id": "s09",
+      "title": "Sol 2297 \u00b7 soil",
+      "description": "Curiosity NavCam, about sol 2297. Expert labels: soil 100% (of the 47% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 2297,
+      "tags": [
+        "soil"
+      ],
+      "has_ground_truth": true,
+      "image": "s09.jpg",
+      "ground_truth": "s09_gt.png",
+      "source_stem": "NLA_601414568EDR_F0731482NCAM00253M1"
+    },
+    {
+      "id": "s10",
+      "title": "Sol 2311 \u00b7 soil",
+      "description": "Curiosity NavCam, about sol 2311. Expert labels: soil 100% (of the 44% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 2311,
+      "tags": [
+        "soil"
+      ],
+      "has_ground_truth": true,
+      "image": "s10.jpg",
+      "ground_truth": "s10_gt.png",
+      "source_stem": "NLA_602651352EDR_F0732676NCAM00207M1"
+    },
+    {
+      "id": "s11",
+      "title": "Sol 572 \u00b7 soil",
+      "description": "Curiosity NavCam, about sol 572. Expert labels: soil 100% (of the 66% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 572,
+      "tags": [
+        "soil"
+      ],
+      "has_ground_truth": true,
+      "image": "s11.jpg",
+      "ground_truth": "s11_gt.png",
+      "source_stem": "NLB_448279148EDR_F0300484NCAM00353M1"
+    },
+    {
+      "id": "s12",
+      "title": "Sol 338 \u00b7 soil",
+      "description": "Curiosity NavCam, about sol 338. Expert labels: soil 100% (of the 27% of pixels the experts labelled, rover and far range excluded).",
+      "sol": 338,
+      "tags": [
+        "soil"
+      ],
+      "has_ground_truth": true,
+      "image": "s12.jpg",
+      "ground_truth": "s12_gt.png",
+      "source_stem": "NLB_427503571EDR_F0080610NCAM00253M1"
+    }
+  ]
+}

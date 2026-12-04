@@ -1,0 +1,73 @@
+/* Styles for the prediction components (CSS Module: class names are scoped to these files). */
+
+/* ---- uploader ---------------------------------------------------------------- */
+.drop {
+  display: grid; place-items: center; gap: 0.5rem; min-height: 180px; padding: 1.25rem;
+  border-radius: var(--radius); box-shadow: var(--inset); text-align: center;
+  border: 2px dashed transparent; transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dropActive { border-color: var(--accent); background: var(--accent-soft); }
+.preview { width: 100%; max-height: 220px; object-fit: contain; border-radius: var(--radius-sm); }
+
+/* ---- sample gallery ------------------------------------------------------------ */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.75rem; }
+.sample {
+  display: grid; gap: 0.35rem; padding: 0.4rem; border: 0; border-radius: var(--radius-sm);
+  background: var(--surface); box-shadow: var(--raised-sm); color: var(--text); cursor: pointer;
+  font: inherit; font-size: 0.78rem; text-align: left; transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.sample:hover { transform: translateY(-2px); }
+.sample[aria-pressed="true"] { box-shadow: var(--inset-sm); outline: 2px solid var(--accent); }
+.sample img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+
+/* ---- overlay viewer / before-after ---------------------------------------------- */
+.stage {
+  position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius);
+  box-shadow: var(--inset); background: #000;
+}
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.layer { transition: opacity 0.15s linear; image-rendering: pixelated; }
+.controls { display: grid; gap: 0.75rem; margin-top: 1rem; }
+
+.handle {
+  position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; transform: translateX(-1.5px);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6); pointer-events: none;
+}
+.handle::after {
+  content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: #111; font-size: 1rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.tag {
+  position: absolute; top: 0.6rem; padding: 0.15rem 0.5rem; border-radius: 8px; font-size: 0.75rem;
+  font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.55); pointer-events: none;
+}
+.slider { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.slider:focus-visible + .handle { background: var(--focus); }
+
+/* ---- legend + class bars ------------------------------------------------------- */
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.85rem; }
+.swatch { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 4px; vertical-align: -2px; margin-right: 0.35rem; }
+.scale { height: 10px; border-radius: 6px;
+  background: linear-gradient(90deg, rgb(48,18,59), rgb(70,107,227), rgb(41,187,236), rgb(164,252,60), rgb(251,185,56), rgb(255,240,160)); }
+
+.bars { display: grid; gap: 0.7rem; list-style: none; margin: 0; padding: 0; }
+.barRow { display: grid; grid-template-columns: 6.5rem 1fr 3.6rem; gap: 0.6rem; align-items: center; font-size: 0.9rem; }
+.barTrack { height: 14px; border-radius: 8px; box-shadow: var(--inset-sm); overflow: hidden; }
+.barFill { height: 100%; border-radius: 8px; transition: width 0.8s var(--ease); }
+.barValue { text-align: right; font-family: var(--font-mono); font-size: 0.85rem; }
+
+/* ---- hazard gauge -------------------------------------------------------------- */
+.gauge { display: grid; justify-items: center; gap: 0.25rem; }
+.gauge svg { width: 100%; max-width: 240px; height: auto; }
+.gaugeArc { transition: stroke-dashoffset 1s var(--ease); }
+
+/* ---- stat tiles ---------------------------------------------------------------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; }
+.stat { padding: 0.85rem 1rem; border-radius: var(--radius-sm); box-shadow: var(--inset-sm); }
+.statLabel { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.statValue { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .barFill, .gaugeArc, .layer, .sample { transition: none; }
+}
