@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     # --- model ---
     model_dir: Path = BACKEND_DIR / "models"
     default_model: str = "segformer_b0_wce_dice"
+    # Comma-separated checkpoint names to load; empty = every .pt file in model_dir. A small
+    # host (512 MB RAM) sets this to just the default model so it does not run out of memory.
+    model_keys: str = ""
     torch_threads: int = 4
     max_upload_mb: int = 10
 

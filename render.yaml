@@ -1,0 +1,50 @@
+# MarsVision AI — Render "Blueprint": tells Render how to run the two backend services.
+# The website itself is deployed on Vercel (root directory: frontend). Steps: docs/DEPLOYMENT.md.
+
+# One secret shared by both services. The Express export service must verify tokens with the
+# SAME JWT_SECRET that FastAPI signs them with; "generateValue" makes Render create it once.
+envVarGroups:
+  - name: marsvision-shared
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+
+services:
+  # ---- FastAPI + the AI models --------------------------------------------------------
+  - type: web
+    name: marsvision-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: marsvision-shared
+      - key: MONGODB_URI          # your MongoDB Atlas connection string (a secret: paste it in Render)
+        sync: false
+      - key: MONGODB_DB
+        value: marsvision
+      - key: COOKIE_SECURE        # the site is served over HTTPS
+        value: "true"
+      - key: FRONTEND_ORIGIN      # your Vercel address, e.g. https://marsvision-ai.vercel.app
+        sync: false
+      - key: MODEL_KEYS           # load only the default model: the free plan has 512 MB of RAM
+        value: segformer_b0_wce_dice
+      - key: TORCH_THREADS
+        value: "1"
+
+  # ---- Express export service (CSV and printable report) ---------------------------------
+  - type: web
+    name: marsvision-export
+    runtime: node
+    plan: free
+    rootDir: export-service
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: marsvision-shared
+      - key: API_URL              # public address of marsvision-api, e.g. https://marsvision-api.onrender.com
+        sync: false
+      - key: FRONTEND_ORIGIN      # same Vercel address as above
+        sync: false

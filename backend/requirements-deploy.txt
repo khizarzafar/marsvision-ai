@@ -1,0 +1,24 @@
+# MarsVision AI — backend packages needed to RUN the API in the cloud (see Dockerfile).
+# requirements.txt is the full list for development (it adds kaggle for data gathering and the
+# test tools); a smaller install builds faster and uses less memory.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+pydantic-settings>=2.3
+email-validator>=2.1
+opentelemetry-api>=1.44,<1.46
+pymongo>=4.10
+pwdlib[argon2]>=0.2
+PyJWT>=2.8
+torch>=2.3
+torchvision
+segmentation-models-pytorch>=0.4
+timm
+numpy
+pandas
+pillow
+scikit-learn
+joblib

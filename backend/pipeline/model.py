@@ -177,7 +177,10 @@ class ModelRegistry:
     def load_all(self) -> None:
         """Load every checkpoint in models/ and the stage-3 artifact (called at startup)."""
         loaded = {}
+        wanted = {k.strip() for k in self.settings.model_keys.split(",") if k.strip()}
         for path in sorted(Path(self.settings.model_dir).glob("*.pt")):
+            if wanted and path.stem not in wanted:
+                continue                      # not asked for (saves memory on small hosts)
             loaded[path.stem] = self._load_file(path, path.stem, "dl_project")
         if not loaded:
             raise RuntimeError(f"No checkpoints found in {self.settings.model_dir}")
