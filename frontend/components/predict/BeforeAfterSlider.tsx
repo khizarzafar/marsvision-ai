@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import styles from "./predict.module.css";
+import Icon from "../Icon";
 
 /**
  * Before / after comparison: the "after" image is clipped with CSS clip-path to the
@@ -21,12 +22,12 @@ export default function BeforeAfterSlider({ before, after, beforeLabel = "Photo"
       <img src={before} alt={beforeLabel} />
       {/* eslint-disable-next-line @next/next/no-img-element -- base64 data URL from the API */}
       <img src={after} alt={afterLabel} style={{ clipPath: `inset(0 0 0 ${pos}%)` }} />
-      <span className={styles.tag} style={{ left: "0.6rem" }}>{beforeLabel}</span>
-      <span className={styles.tag} style={{ right: "0.6rem" }}>{afterLabel}</span>
+      <span className={styles.tag} style={{ left: "0.5rem" }}>{beforeLabel}</span>
+      <span className={styles.tag} style={{ right: "0.5rem" }}>{afterLabel}</span>
       <input className={styles.slider} type="range" min={0} max={100} value={pos}
         aria-label={`Slide between ${beforeLabel.toLowerCase()} and ${afterLabel.toLowerCase()}`}
         onChange={(e) => setPos(Number(e.target.value))} />
-      <span className={styles.handle} style={{ left: `${pos}%` }} aria-hidden />
+      <span className={styles.handle} style={{ left: `${pos}%` }} aria-hidden><span className={styles.knob}><Icon name="arrows-h" size={16} /></span></span>
     </div>
   );
 }

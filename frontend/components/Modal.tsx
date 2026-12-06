@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Icon from "./Icon";
 
 /**
  * Accessible pop-up built on the browser's own <dialog> element. showModal() gives us, for
@@ -27,7 +28,7 @@ export default function Modal({ open, title, onClose, children }: {
       onClick={(e) => { if (e.target === ref.current) onClose(); }}>
       <div className="row-between" style={{ marginBottom: "1rem" }}>
         <h2 id="modal-title" style={{ margin: 0, fontSize: "1.3rem" }}>{title}</h2>
-        <button type="button" className="btn btn-sm btn-ghost" onClick={onClose} aria-label="Close">✕</button>
+        <button type="button" className="btn btn-sm btn-ghost" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
       </div>
       {open && children}
     </dialog>

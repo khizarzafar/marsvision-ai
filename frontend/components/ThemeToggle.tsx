@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import Icon from "./Icon";
 
 // The theme lives on <html data-theme="...">. A tiny script in layout.tsx sets it before the
 // page paints (no light flash for dark-mode users); this button flips it and remembers it.
@@ -29,7 +30,7 @@ export default function ThemeToggle() {
           /* private mode: just don't remember */
         }
       }}>
-      <span aria-hidden>{theme === "dark" ? "☀" : "☾"}</span>
+      <Icon name={theme === "dark" ? "sun" : "moon"} />
     </button>
   );
 }

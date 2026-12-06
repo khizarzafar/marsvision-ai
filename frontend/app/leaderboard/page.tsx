@@ -44,7 +44,7 @@ export default async function LeaderboardPage() {
           <ol className="podium" aria-label="Top three">
             {rows.slice(0, 3).map((r, i) => (
               <li key={r.model_key} className={`neu lift podium-${i + 1}`}>
-                <span className="podium-rank" aria-hidden>{["🥇", "🥈", "🥉"][i]}</span>
+                <span className="podium-rank" aria-hidden>0{i + 1}</span>
                 <span className="sr-only">Rank {i + 1}: </span>
                 <strong>{r.model_name}</strong>
                 <span className="podium-score mono">{num(r.miou)}</span>

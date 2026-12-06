@@ -145,8 +145,8 @@ export default function MetricsPage() {
 
 function Headline({ label, value }: { label: string; value: string }) {
   return (
-    <div className="neu center" style={{ padding: "1.2rem 1rem" }}>
-      <div className="mono" style={{ fontSize: "1.9rem", fontWeight: 700, color: "var(--accent)" }}>{value}</div>
+    <div className="neu center" style={{ padding: "1.25rem 1rem" }}>
+      <div className="mono" style={{ fontSize: "1.875rem", fontWeight: 500 }}>{value}</div>
       <div className="small muted">{label}</div>
     </div>
   );

@@ -55,7 +55,7 @@ export default function ExportButtons() {
   }
 
   return (
-    <div className="stack" style={{ alignItems: "flex-end", gap: "0.4rem" }}>
+    <div className="stack" style={{ alignItems: "flex-end", gap: "0.5rem" }}>
       <div className="row">
         <Button size="sm" onClick={() => run("csv")} loading={busy === "csv"}>Download CSV</Button>
         <Button size="sm" onClick={() => run("report")} loading={busy === "report"}>Printable report</Button>

@@ -16,6 +16,7 @@ import { useApi } from "@/hooks/useApi";
 import { useDebounce } from "@/hooks/useMotion";
 import { CLASSES, dateTime, pct } from "@/lib/classes";
 import type { Page, PredictionSummary } from "@/lib/types";
+import Icon from "@/components/Icon";
 
 const PAGE_SIZE = 12;
 const SORTS = [
@@ -124,10 +125,10 @@ export default function HistoryPage() {
             {pages > 1 && (
               <nav className="pager" aria-label="Pages">
                 <button type="button" className="btn btn-sm" disabled={page === 0}
-                  onClick={() => setPage((n) => n - 1)}>← Previous</button>
+                  onClick={() => setPage((n) => n - 1)}><Icon name="arrow-left" size={16} /> Previous</button>
                 <span className="small">Page {page + 1} of {pages}</span>
                 <button type="button" className="btn btn-sm" disabled={page + 1 >= pages}
-                  onClick={() => setPage((n) => n + 1)}>Next →</button>
+                  onClick={() => setPage((n) => n + 1)}>Next <Icon name="arrow-right" size={16} /></button>
               </nav>
             )}
           </>

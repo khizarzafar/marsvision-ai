@@ -67,17 +67,17 @@ export default function PipelinePanel() {
     <div className="stack" style={{ gap: "1.25rem" }}>
       <form onSubmit={start} noValidate>
         <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend style={{ fontWeight: 700, marginBottom: "0.5rem" }}>Stages to run (in order)</legend>
+          <legend style={{ fontWeight: 500, marginBottom: "0.5rem" }}>Stages to run (in order)</legend>
           <div className="grid grid-2">
             {STAGES.map((s) => (
-              <label key={s.key} className="neu-inset row" style={{ padding: "0.7rem 0.9rem", cursor: "pointer" }}>
+              <label key={s.key} className="neu-inset row" style={{ padding: "0.75rem 1rem", cursor: "pointer" }}>
                 <input type="checkbox" checked={stages.includes(s.key)} onChange={() => toggle(s.key)} disabled={!!running} />
                 <span><strong>{s.label}</strong> <span className="small muted">— {s.help}</span></span>
               </label>
             ))}
           </div>
         </fieldset>
-        <label className="row small" style={{ margin: "0.9rem 0" }}>
+        <label className="row small" style={{ margin: "1rem 0" }}>
           <input type="checkbox" checked={includeTrain} onChange={(e) => setIncludeTrain(e.target.checked)} disabled={!!running} />
           Also evaluate on the 1,288 training images (for the train vs test chart; slower)
         </label>

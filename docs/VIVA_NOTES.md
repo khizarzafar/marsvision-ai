@@ -407,6 +407,28 @@ colour-blindness validator; every chart has a legend and a table view.
 * Frontend: `npm run lint`, `npm run build` (type-checks every file and prints the route
   table that proves SSG/ISR/SSR).
 
+## Part 7b · Design polish pass (what changed and why)
+* **Still neumorphism**, but shadows are now kept for the things you press or type into
+  (cards, buttons, inputs). Navigation links and badges are flat: a hovered or current link is
+  just a slightly different background, so the eye is not pulled to every small element.
+* **One icon set** (`components/Icon.tsx`): each icon is a small inline SVG that takes the
+  colour of its text (`stroke="currentColor"`). Before, we used text symbols and emoji (☀ ☰ ⇆
+  🥇) that look different on every computer. The leaderboard medals became numbers 01–03.
+* **Spacing on a 4 px grid**: every gap and padding is a multiple of 4 px (0.25 rem = 4 px,
+  0.5 rem = 8 px, 1 rem = 16 px …), so equal things have equal sizes.
+* **Type**: only weights 500 and 600, sentence-case labels (no tracked ALL CAPS), numbers in the
+  mono font. Hierarchy comes from size and colour.
+* **One accent**: the rust colour marks the primary button, the current page and the winning
+  model. `--accent-ink` is a slightly darker rust used for accent *text* so it passes the 4.5 : 1
+  contrast rule on the light background.
+* **Calmer motion**: cards move 2 px on hover (was 5), content fades in over 0.5 s (was 0.8 s),
+  and only named properties are transitioned (never `all`). Reduced-motion users get none.
+* **Landing hero** shows real output: `public/hero/` holds one photo and the terrain map the
+  default model produced for it (made by running `ModelRegistry.predict` once). The terrain
+  image is clipped to the right half with `clip-path: inset(0 0 0 50%)`.
+* **Workspace**: the photo picker is `position: sticky`, so it stays in view while you scroll
+  the long result column.
+
 ## Part 8 · Quick answers
 * **Why MongoDB?** Predictions and metrics are nested documents (per-class lists, confusion
   matrices, ROC curves) that map directly to JSON; no fixed table schema needed.

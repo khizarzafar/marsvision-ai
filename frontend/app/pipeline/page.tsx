@@ -73,7 +73,7 @@ export default async function PipelinePage() {
           lead="Turn each photo into model input, and compute per-image statistics scaled with a StandardScaler fitted on training data only.">
           {features && (
             <>
-              <ul className="small" style={{ margin: "0 0 0.75rem", paddingLeft: "1.1rem" }}>
+              <ul className="small" style={{ margin: "0 0 0.75rem", paddingLeft: "1.25rem" }}>
                 {features.transformations.map((t) => <li key={t}>{t}</li>)}
               </ul>
               <dl className="kv">

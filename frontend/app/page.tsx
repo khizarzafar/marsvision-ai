@@ -2,10 +2,12 @@
 // to static HTML once at build time and serves that file to every visitor (fastest load,
 // best for search engines). The animated parts are small Client Components inside it.
 
+import Image from "next/image";
 import Link from "next/link";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import Reveal from "@/components/Reveal";
 import { CLASSES } from "@/lib/classes";
+import Icon from "@/components/Icon";
 
 const STEPS = [
   { title: "Upload or pick a photo", text: "A black-and-white NavCam photo from the Curiosity rover, or one of our expert-labelled samples." },
@@ -30,14 +32,30 @@ export default function HomePage() {
             <Link href="/docs" className="btn">How the model works</Link>
           </div>
         </div>
-        <div className="neu hero-legend" aria-label="The four terrain classes">
-          {CLASSES.map((c, i) => (
-            <Reveal key={c.key} delay={i * 90} className="row hero-class">
-              <span className="hero-swatch" style={{ background: c.color }} aria-hidden />
-              <span><strong>{c.label}</strong><br /><span className="small muted">{c.meaning}</span></span>
-            </Reveal>
-          ))}
-        </div>
+        {/* The hero shows the real product output: a Curiosity photo with the model's own
+            terrain map laid over it (made once by running the default model, see public/hero). */}
+        <figure className="neu hero-figure">
+          <div className="hero-scene">
+            <Image src="/hero/sol1794-photo.jpg" alt="Grey NavCam photo of rocky ground with a large boulder in the foreground"
+              width={512} height={512} priority unoptimized />
+            <Image className="hero-terrain" src="/hero/sol1794-terrain.png" alt="" aria-hidden
+              width={512} height={512} priority unoptimized />
+            <span className="hero-divider" aria-hidden />
+            <span className="hero-tag mono">Photo · Sol 1794</span>
+            <span className="hero-tag hero-tag-right mono">Terrain map</span>
+          </div>
+          <figcaption>
+            <p className="small muted">Model output on a Curiosity NavCam photo: sand 56%, bedrock 27%, big rock 18%.</p>
+            <ul className="hero-legend" aria-label="The four terrain classes">
+              {CLASSES.map((c) => (
+                <li key={c.key} className="row hero-class">
+                  <span className="hero-swatch" style={{ background: c.color }} aria-hidden />
+                  <span><strong>{c.label}</strong><br /><span className="small muted">{c.meaning}</span></span>
+                </li>
+              ))}
+            </ul>
+          </figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="numbers" className="section">
@@ -66,11 +84,11 @@ export default function HomePage() {
       <section aria-labelledby="explore" className="section">
         <h2 id="explore">Explore without an account</h2>
         <div className="grid grid-3">
-          <Reveal><Link href="/leaderboard" className="neu lift card-link"><h3>Leaderboard →</h3>
+          <Reveal><Link href="/leaderboard" className="neu lift card-link"><h3>Leaderboard <Icon name="arrow-right" /></h3>
             <p className="muted">Every model ranked on the expert-labelled test photos.</p></Link></Reveal>
-          <Reveal delay={100}><Link href="/pipeline" className="neu lift card-link"><h3>Data pipeline →</h3>
+          <Reveal delay={100}><Link href="/pipeline" className="neu lift card-link"><h3>Data pipeline <Icon name="arrow-right" /></h3>
             <p className="muted">How the 1,610 photos were gathered, cleaned and prepared.</p></Link></Reveal>
-          <Reveal delay={200}><Link href="/docs" className="neu lift card-link"><h3>Model docs →</h3>
+          <Reveal delay={200}><Link href="/docs" className="neu lift card-link"><h3>Model docs <Icon name="arrow-right" /></h3>
             <p className="muted">Training curves and what each experiment taught us.</p></Link></Reveal>
         </div>
       </section>

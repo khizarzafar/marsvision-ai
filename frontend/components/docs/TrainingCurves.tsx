@@ -74,7 +74,7 @@ export default function TrainingCurves({ groups }: { groups: Record<string, { ti
       </div>
       <div className="table-wrap">
         <table className="data">
-          <caption className="small muted" style={{ textAlign: "left", captionSide: "top", paddingBottom: "0.4rem" }}>
+          <caption className="small muted" style={{ textAlign: "left", captionSide: "top", paddingBottom: "0.5rem" }}>
             Best {m.label.toLowerCase()} ({m.better} is better)
           </caption>
           <thead><tr><th scope="col">Run</th><th scope="col" className="num">Best</th><th scope="col" className="num">At epoch</th></tr></thead>

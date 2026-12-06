@@ -139,7 +139,7 @@ export default function DocsPage() {
           {GLOSSARY.map((g, i) => (
             <Reveal key={g.term} delay={(i % 2) * 80} className="neu-inset" >
               <div style={{ padding: "1rem 1.25rem" }}>
-                <dt style={{ fontWeight: 700 }}>{g.term}</dt>
+                <dt style={{ fontWeight: 600 }}>{g.term}</dt>
                 <dd className="muted small" style={{ margin: "0.25rem 0 0" }}>{g.text}</dd>
               </div>
             </Reveal>

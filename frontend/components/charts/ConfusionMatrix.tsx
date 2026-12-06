@@ -31,7 +31,7 @@ export default function ConfusionMatrix({ matrix }: { matrix: number[][] }) {
       <div className="cm" role="table" aria-label="Confusion matrix: rows are the true class, columns the predicted class"
         style={{ gridTemplateColumns: `minmax(5.5rem, auto) repeat(${CLASSES.length}, 1fr)` }}>
         <div role="row" style={{ display: "contents" }}>
-          <div className="cm-head cm-axis" role="columnheader">true ↓ / predicted →</div>
+          <div className="cm-head cm-axis" role="columnheader">True class (rows) · predicted (columns)</div>
           {CLASSES.map((c) => <div key={c.key} className="cm-head" role="columnheader">{c.label}</div>)}
         </div>
         {CLASSES.map((rowClass, i) => (

@@ -36,7 +36,7 @@ async function shot(page, name, options = {}) {
   // Hide the Next.js dev-mode badge (it lives in <nextjs-portal>); harmless in production.
   // The sticky navbar would be painted mid-page in a full-page capture, so un-stick it.
   await page.addStyleTag({
-    content: "nextjs-portal { display: none !important; } .nav-shell { position: static !important; }",
+    content: "nextjs-portal { display: none !important; } .nav-shell, .workspace > :first-child { position: static !important; }",
   });
   await page.screenshot({ path: path.join(OUT, name), ...options });
   console.log("saved", name);

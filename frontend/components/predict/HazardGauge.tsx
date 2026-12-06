@@ -20,7 +20,7 @@ export default function HazardGauge({ hazard, label = "Whole photo" }: { hazard:
         <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke={LEVEL_COLOR[hazard.hazard_level]}
           strokeWidth="16" strokeLinecap="round" strokeDasharray={length}
           strokeDashoffset={length * (1 - value / 100)} className={styles.gaugeArc} />
-        <text x="100" y="88" textAnchor="middle" fontSize="30" fontWeight="700" fill="var(--text)"
+        <text x="100" y="88" textAnchor="middle" fontSize="30" fontWeight="500" fill="var(--text)"
           fontFamily="var(--font-display)">{value.toFixed(0)}</text>
         <text x="100" y="108" textAnchor="middle" fontSize="11" fill="var(--text-muted)">drivability / 100</text>
       </svg>

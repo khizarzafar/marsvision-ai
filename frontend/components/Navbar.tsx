@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import ThemeToggle from "./ThemeToggle";
+import Icon, { BrandMark } from "./Icon";
 
 const PUBLIC_LINKS = [
   { href: "/docs", label: "Model docs" },
@@ -36,11 +37,11 @@ export default function Navbar() {
     <header className="nav-shell">
       <nav className="container nav" aria-label="Main">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden>◐</span> MarsVision <span className="brand-ai">AI</span>
+          <BrandMark /> MarsVision <span className="brand-ai">AI</span>
         </Link>
         <button type="button" className="btn btn-sm icon-btn nav-toggle" aria-expanded={open}
           aria-controls="nav-links" onClick={() => setOpen((o) => !o)}>
-          <span aria-hidden>{open ? "✕" : "☰"}</span>
+          <Icon name={open ? "x" : "menu"} />
           <span className="sr-only">Menu</span>
         </button>
         <div id="nav-links" className={`nav-links ${open ? "open" : ""}`}>

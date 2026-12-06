@@ -30,7 +30,7 @@ export default function PredictionResult({ detail }: { detail: PredictionDetail 
       {!detail.quality.in_distribution && (
         <div className="alert alert-warning" role="status">
           <strong>This photo looks unlike the training images</strong>, so treat the result with care.
-          <ul style={{ margin: "0.4rem 0 0" }}>
+          <ul style={{ margin: "0.5rem 0 0" }}>
             {detail.quality.warnings.map((w) => <li key={w}>{w}</li>)}
           </ul>
         </div>

@@ -6,6 +6,7 @@ import { useApi } from "@/hooks/useApi";
 import { useDebounce } from "@/hooks/useMotion";
 import { dateTime, pct } from "@/lib/classes";
 import type { Page, PredictionSummary } from "@/lib/types";
+import Icon from "@/components/Icon";
 
 const PAGE = 20;
 
@@ -48,9 +49,9 @@ export default function AllPredictionsPanel() {
               </table>
             </div>
             <nav className="pager" aria-label="Prediction pages">
-              <button type="button" className="btn btn-sm" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>← Newer</button>
+              <button type="button" className="btn btn-sm" disabled={page === 0} onClick={() => setPage((p) => p - 1)}><Icon name="arrow-left" size={16} /> Newer</button>
               <span className="small">Page {page + 1} of {pages}</span>
-              <button type="button" className="btn btn-sm" disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>Older →</button>
+              <button type="button" className="btn btn-sm" disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>Older <Icon name="arrow-right" size={16} /></button>
             </nav>
           </>
         )}

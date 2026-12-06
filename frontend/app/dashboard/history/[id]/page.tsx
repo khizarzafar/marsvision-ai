@@ -15,6 +15,7 @@ import { EmptyState, ErrorState, Loader } from "@/components/StateViews";
 import { useApi } from "@/hooks/useApi";
 import { dateTime } from "@/lib/classes";
 import type { PredictionDetail } from "@/lib/types";
+import Icon from "@/components/Icon";
 
 export default function PredictionPage() {
   const { id } = useParams<{ id: string }>();
@@ -34,7 +35,7 @@ export default function PredictionPage() {
   return (
     <>
       <nav aria-label="Breadcrumb" className="small" style={{ marginBottom: "0.75rem" }}>
-        <Link href="/dashboard/history">← History</Link>
+        <Link href="/dashboard/history" className="row" style={{ gap: "0.5rem", display: "inline-flex" }}><Icon name="arrow-left" size={16} /> History</Link>
       </nav>
       <header className="page-header row-between">
         <div>
@@ -54,7 +55,7 @@ export default function PredictionPage() {
       {data.notes && (
         <NeuCard inset style={{ marginBottom: "var(--gap)", padding: "1rem 1.25rem" }}>
           <strong>Notes</strong>
-          <p style={{ whiteSpace: "pre-wrap", margin: "0.3rem 0 0" }}>{data.notes}</p>
+          <p style={{ whiteSpace: "pre-wrap", margin: "0.25rem 0 0" }}>{data.notes}</p>
         </NeuCard>
       )}
 
